@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{hidelinks,pdftitle={Period collapse for three nonattacking riders on a square board}}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Period collapse for three nonattacking riders\\[.2em] on a square board}
+\end{center}
+
+\begin{abstract}
+The count of nonattacking placements of \(q\) identical riders on an \(n\times n\) board is a quasipolynomial in \(n\). Its least period divides the vertex denominator of the associated inside-out polytope. Chaiken, Hanusa and Zaslavsky conjectured equality. For three riders with moves \((1,-2),(1,2),(k,-k-1)\), \(k\ge2\), we compute both quantities. Their quotient, denominator divided by least period, is \(k\) for odd \(k\) and \(k/2\) for even \(k\). Every positive integer therefore occurs as a quotient. Two distinct attack configurations yield opposite simple-pole amplitudes. The remaining poles show that the constant coefficient already has the full least period. For \(k=3\), the denominator is \(60\) and the least period is \(20\); two exact computational certificates verify this case independently of the general pole calculation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} inside-out polytope; Ehrhart quasipolynomial; period collapse; nonattacking riders.
+
+\section{The counting problem}\label{the-counting-problem}
+
+A rider on the square board \([n]^2=\{1,\ldots,n\}^2\) may move by any integer multiple of any of its basic moves. The moves are primitive integer vectors, with a vector and its negative representing the same direction. Given a move set \(M\), write \(U_M(n)\) for the number of unordered placements of three riders on distinct squares such that no two attack. A labelled placement has coordinates in \(\mathbb R^6\). An attack imposes one homogeneous linear equation requiring the difference of a specified pair of positions to be parallel to a specified move. Coincident positions satisfy every such equation for that pair.
+
+Take every intersection \(F\) of attack hyperplanes, including the ambient space. The denominators of the vertices of \(F\cap[0,1]^6\), taken together over all \(F\), have least common multiple \(H(M)\). The denominator of a point here is the least positive integer making all its coordinates integral. The inside-out counting theory of Chaiken, Hanusa and Zaslavsky gives a degree-six quasipolynomial \(U_M(n)\) with least quasiperiod \(P(M)\) dividing \(H(M)\) {[}1{]}. Their Conjecture 8.6 in Part II, as restated in Part IV, Conjecture 2.4, asserts equality for every rider and every number of pieces {[}2, 3{]}.
+
+\begin{theorem}\label{theorem:main} Let \(k\ge2\), write \(h=k+1\) and \(g=3k+1\), and take the three directions \[A=(1,-2),\qquad B=(1,2),\qquad C=(k,-h).\] Then \(P=P(M)\) and \(H=H(M)\) are as follows.
+
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & \(P\) & \(H\) & \(H/P\) \\
+\midrule
+\(k\) odd & \(hg/2\) & \(khg/2\) & \(k\) \\
+\(k\) even & \(4hg\) & \(2khg\) & \(k/2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+The constant coefficient of \(U_M(n)\) already has least period \(P\).
+\end{theorem}
+
+
+For \(k=3\), the moves are \((1,-2),(1,2),(3,-4)\), and \((P,H)=(20,60)\). A vertex with a denominator containing the lost factor \(3\) is the placement \((1/2,1),(1,0),(1,1/3)\) in the unit square: the attacks from the first point to the other two have directions \(A\) and \(C\), respectively. These two attack equations and the four displayed boundary coordinates determine the placement. Section~\ref{sec:finite} gives a standalone certificate for the example without using the proof of Theorem~\ref{theorem:main}.
+
+Choosing \(k=2r\) gives \(H/P=r\) for every positive integer \(r\); for odd \(k\), every prime dividing \(k\) is absent from \(P\). The example \(k=3\) is the first strict collapse within this family, with no claim of minimality over all move sets. It also disproves the constant-coefficient instance of the coefficient-by-coefficient assertion in Part~II, Conjecture~8.6: at that index the geometric bound is the full denominator \(60\), while the coefficient period is \(20\).
+
+McAllister and Woods constructed rational triangles of arbitrary denominator whose ordinary Ehrhart counts are polynomials {[}4{]}. Here the board is a fixed unit square, and the arrangement comes from a finite set of primitive rider moves. Hanusa and Mahankali studied the two-move case via boundary trajectories and restated the period question in that setting {[}5, Conjecture~2.1{]}. Our examples use three directions and do not settle their two-move question.
+
+\section{Two finite certificates for the case \(k=3\)}\label{sec:finite}
+
+Let \(f(n)=U_M(n)\) for \(M=\{(1,-2),(1,2),(3,-4)\}\). The two checks below prove \(H=60\) and \(P=20\) without assuming the denominator or counting-period formulas of Theorem~\ref{theorem:main}. They use only the general inside-out theorem stated above: \(H\) is a period of \(f\), and the residue polynomials have degree at most six.
+
+\paragraph{Geometric bound.}
+There are twelve boundary equations and nine attack equations in six coordinates. Every vertex of a section is the unique solution of six independent equations in this list. Conversely, any nonsingular choice whose solution lies in the cube gives a vertex of the section defined by the selected attacks. The \(\binom{21}{6}=54\,264\) choices give joint denominators precisely \(1,2,4,5,6,10\); hence \(H=60\). Both implementations enumerate these systems, one using determinants and the other using exact row elimination.
+
+\paragraph{Counting on the attack graph.}
+For a board of size \(n\), let \(E\) denote the number of edges of the attack graph, \(d_v\) its vertex degrees, and \(T_3\) its number of triangles. Inclusion--exclusion on triples gives
+\[
+ f(n)=\binom{n^2}{3}-E(n^2-2)+\sum_v\binom{d_v}{2}-T_3.
+\]
+In Certificate A, degrees are counted using the available steps from each square, and triangles by the two offsets from the unique leftmost vertex. In Certificate B, line lengths give the degrees and the monochromatic triangles, and a primitive signed triple of steps counts the triangles using all three directions. A triangle using only two distinct directions cannot occur: two edges of the same direction force the third edge to lie on that direction too.
+
+\paragraph{Certificate A: rational interpolation.}
+Use seven exact values on each residue class modulo \(60\), namely the values at \(1\le n\le420\). Exact interpolation recovers the residue polynomials. In descending degree the coefficient periods are
+\[
+ (1,1,1,4,4,20,20).
+\]
+The function and its constant coefficient therefore both have least period \(20\).
+
+\paragraph{Certificate B: seventh forward differences.}
+For an integer \(p>0\), set \(\Delta_p f(n)=f(n+p)-f(n)\). A period \(p\) of a degree-at-most-six quasipolynomial must give \(\Delta_p^7f=0\). The function \(\Delta_{20}^7 f\) is itself a quasipolynomial of period dividing \(60\) and degree at most six. It therefore vanishes identically if it vanishes at seven points of every class modulo \(60\). It vanishes at all \(1\le n\le420\), as checked with counts up to \(n=560\). On each progression modulo \(20\), a sequence with zero seventh forward difference is a polynomial of degree at most six, by Newton's finite-difference formula. Thus \(20\) is a period. At \(n=1\) we obtain
+\[
+ \begin{array}{c|rrrrr}
+ p&1&2&4&5&10\\ \hline
+ \Delta_p^7 f(1)&1138&-1470&332&127100&-34104 .
+ \end{array}
+\]
+A least period divides every period (equivalently, take the common period of the ordinary power-basis coefficient functions), so this rules out all smaller candidates.
+
+The supplement contains both standalone implementations, executable instructions, and their expected outputs. The computational proofs concern \(k=3\); the following sections prove the formula for all \(k\).
+
+\section{Attack configurations and their possible denominators}\label{attack-configurations-and-their-possible-denominators}
+
+For an attack intersection \(F\), let \(N_F(n)\) count its lattice points on the labelled board. Group ordinary inclusion--exclusion by the resulting intersection. The coefficient \(\mu(F)\) is given by \(\mu(\mathbb R^6)=1\) and the recursion that the sum over all intersections containing a fixed proper intersection is zero. Thus \(6U_M(n)=\sum_F\mu(F)N_F(n)\). The list for three directions is short.
+
+
+\begin{center}\small
+\begin{tabular}{@{}r p{.56\linewidth} rr@{}}
+\toprule
+Codimension & Intersection type & Number & \(\mu\) \\
+\midrule
+0 & unrestricted & 1 & 1 \\
+1 & one attack & 9 & \(-1\) \\
+2 & two positions coincide & 3 & 2 \\
+2 & three positions on one allowed line & 3 & 2 \\
+2 & two different directions through one labelled position & 18 & 1 \\
+3 & a coincident pair, the third on an allowed line through it & 9 & \(-4\) \\
+3 & a triangle with three different edge directions & 6 & \(-1\) \\
+4 & all three positions coincide & 1 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Indeed, two attacks either repeat their label pair, repeat their direction, or use different pairs and directions. These alternatives give the three codimension-two rows. Three distinct edge directions closing a triangle generate a Boolean interval, with weight \(-1\). A codimension-three flat with a coincident pair lies in five attack hyperplanes. Its codimension-two superspaces have weights \(2,2,1,1,1,1\), so its weight is \(-(1-5+8)=-4\). The last entry follows by the same recursion. In particular, each unordered pair of different directions occurs in six labelled two-attack configurations. After division by \(6\) each pair has coefficient one. We call such a configuration a \emph{wedge}.
+
+
+For a wedge with directions \(m,t\), write its positions as \(X,X+im,X+jt\). Primitivity of \(m,t\) implies that the integral shapes are precisely \((i,j)\in\mathbb Z^2\). Let \(W,Y\) be the horizontal and vertical spans of the shape, and put \(T=\max(W,Y)\).
+
+\begin{lemma}\label{lem:rays}
+Subdivide the shape plane into pointed cones on which the horizontal and vertical extreme coordinates are linear and the larger span is fixed. Every nonzero projected vertex of the wedge section is \(R/T(R)\) for a primitive boundary ray \(R\) of this subdivision. Its joint denominator divides \(T(R)\).
+\end{lemma}
+\begin{proof}
+In a cone the projected section is the cut \(T\le1\); it has vertices at the origin and at its cut points on the boundary rays. Over each shape, the two coordinates of the translate \(X\) lie in intervals whose bounds are affine in the shape. If the shape is a nontrivial convex combination of two distinct shapes in the cone, write each translation coordinate as a fixed relative position between its bounds. Keep that relative position at both shapes in the combination. This lifts the combination and shows the original point is not a vertex. When an interval has zero length, either relative position gives the same value. For a vertex, each translation coordinate must be an endpoint of its interval. At \(R/T(R)\) each such endpoint, and hence each coordinate of the placement, has denominator dividing \(T(R)\).
+\end{proof}
+
+Put \(u=|i|\), \(v=|j|\), and \(e=\gcd(2,h)\). The shape axes have heights equal to the larger absolute component of the corresponding move. The following table lists the remaining heights. In the last column \(r\mapsto d\) means that the primitive ray of ratio \(u/v=r\) has height \(d\). The two signs refer to the horizontal offsets of the outer labels.
+
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pair, signs & \(W\) & \(Y\) & Interior rays \(r\mapsto d\) \\
+\midrule
+\(AB\), equal & \(\max(u,v)\) & \(2(u+v)\) & \(1\mapsto4\) \\
+\(AB\), opposite & \(u+v\) & \(2\max(u,v)\) & \(1\mapsto2\) \\
+\(AC\), equal & \(\max(u,kv)\) & \(\max(2u,hv)\) & \(h/2\mapsto2h/e\), \(k\mapsto2k\) \\
+\(AC\), opposite & \(u+kv\) & \(2u+hv\) & none \\
+\(BC\), equal & \(\max(u,kv)\) & \(2u+hv\) & \(k\mapsto g\) \\
+\(BC\), opposite & \(u+kv\) & \(\max(2u,hv)\) & \(1\mapsto h\), \(h/2\mapsto g/e\), \(k\mapsto2k\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+For example, in the last row the vertical range first exceeds the horizontal for \(u<v\), then the horizontal is larger for \(v<u<kv\), and the vertical is larger again for \(u>kv\). The change of vertical extreme at \(u=hv/2\) still matters inside the middle interval. At this ratio the primitive value of \(v\) is \(2/e\).
+
+The heights \(2k\) and \(g\) are actual joint denominators. In the equal-sign \(AC\) and \(BC\) wedges use the ray \((u,v)=(k,1)\). Pin both outer horizontal coordinates to one side and the two vertical extremes to opposite sides. These four independent conditions determine the translates and scale, which equals \(1/(2k)\) or \(1/g\), respectively. Before scaling the second edge is exactly the primitive vector \(C\). Hence the difference along that edge requires the full denominator. A single edge in direction \(C\) likewise realizes \(h\) by pinning its vertical extremes.
+
+For the triangle, put \(s=\gcd(k-1,4)\). Its primitive signed step lengths are \((-g,-(k-1),4)/s\) in the order \(A,B,C\), as direct substitution shows. Its width and height are \(4k/s\) and \(2g/s\), with the latter strictly larger. An integral shape on this flat is an integer multiple of the primitive triangle. Its nonzero vertex scales are fixed by its larger range, so all its vertex denominators divide \(2g/s\). Single-edge flats have denominators dividing the corresponding move norm. For a collinear triple order its three signed steps. A strictly intermediate label can move between the two endpoints and cannot determine a vertex. Thus those denominators again divide the move norm. Coincidence of all positions leaves only translations.
+
+Taking the least common multiple in this list gives the asserted upper bounds for \(H\). For odd \(k\), \(\gcd(h,g)=2\), one of \(h,g\) is a multiple of four, and \(k\) is coprime to \(hg\). For even \(k\), the three integers \(k,h,g\) are pairwise coprime and \(h,g\) are odd. In both cases the realized denominators \(h,g,2k\) give the matching lower bound.
+
+\section{The two cancelling poles}\label{the-two-cancelling-poles}
+
+Write \(J(z)=z/(1-z)^2\), \(K(z)=z(1+z)/(1-z)^3\), and \(D_0(z)=1/(1-z)\). Each integral shape admits \((n-W)_+(n-Y)_+\) translations. Summing over \(n\) and then over shapes gives its wedge series \[
+\sum_{(i,j)\in\mathbb Z^2}z^{T(i,j)}
+   \bigl[K(z)+|W(i,j)-Y(i,j)|J(z)\bigr].
+\] Indeed for \(n=T+\ell\) the translation count is \(\ell^2+|W-Y|\ell\). On a cone where the height is linear, its lattice sum has a finite fundamental-parallelogram numerator and denominator factors \(1-z^{T(R)}\) from its primitive edge rays. Marking a linear weight by an auxiliary variable and differentiating gives the same list of possible roots. Closed cones may be summed with shared rays counted just once.
+
+
+Fix \(\zeta^{2k}=1\) with \(\zeta^2\ne1\), set \(L=2k\), and put \(R=(k,1)\) and \(w=u-kv\). The two rays of height \(L\) occur in the equal-sign \(AC\) and opposite-sign \(BC\) regions. In each region insert outer rays \(R_\pm=mR\pm(1,0)\), where \(m\) is sufficiently large that each lies in its adjacent cone. The corresponding cones \(\langle R,R_\pm\rangle\) are unimodular. In the local decomposition, the complementary cones do not touch \(R\), and the new outer rays have phases different from \(1\), as computed below. On a small cone the lattice points are \(aR+bR_\pm\) with \(a,b\in\mathbb Z_{\ge0}\); then \(w=\pm b\), and the sum over \(a\) contributes \(1/(1-z^L)\). The latter has \((1-z/\zeta)^{-1}\)-coefficient \(1/L\). We refer to that coefficient in the full sum as its local amplitude.
+
+\paragraph{Equal-sign \(AC\).}
+Here \(T=2u\) on both sides, and the smaller span is \(kv+\max(w,0)\). Replace the weight \(T-\min(W,Y)\) on the whole local union by the linear weight \(2u-kv\), leaving the correction \(-\max(w,0)\). The part with the extended linear weight, together with the unweighted \(K\)-term, is regular at \(\zeta\): the union is one cone with linear height and outer ray phases \(\zeta^{-2}\) and \(\zeta^2\). The correction is \(-b\) on the \(R_+\) cone and zero elsewhere, including the shared ray. It gives local amplitude
+\[
+ -J(\zeta)J(\zeta^2)/L .
+\]
+
+\paragraph{Opposite-sign \(BC\).}
+Near \(R\), the spans are \(Lv+w\) and \(Lv+2w\). Thus \(T=Lv+w\) for \(w\le0\) and \(T=Lv+2w\) for \(w\ge0\). The corresponding outer phases are \(\zeta^{-1}\) and \(\zeta^2\); the weight \(|W-Y|=|w|\) equals \(b\) on either cone. Add both closed cones and subtract the shared ray once. The latter has zero weight, so after multiplication by \(L\) the amplitude is
+\[
+ K(\zeta)\,[D_0(\zeta^2)+D_0(\zeta^{-1})-1]
+   +J(\zeta)\,[J(\zeta^2)+J(\zeta^{-1})]
+ = J(\zeta)J(\zeta^2).
+\]
+Indeed \(D_0(z^2)+D_0(z^{-1})-1=-z/(1-z^2)\), \(K(z)(-z/(1-z^2))=-J(z)^2\), and \(J(z^{-1})=J(z)\).
+Both local poles are simple. Simultaneous reversal of the steps doubles each amplitude, and both wedges have the same multiplicity in the count. Thus the two height-\(2k\) contributions cancel at every such root. This statement concerns these local contributions only; if another ray resonates at the same root, we retain its contribution.
+
+After removing these two contributions all remaining possible root orders divide \(hg/2\) for odd \(k\), or \(4hg\) for even \(k\). For a quasipolynomial the least period is the least common multiple of the multiplicative orders of its poles: expanding it as \(\sum_\rho f_\rho(n)\rho^n\) identifies a nonzero polynomial \(f_\rho\) with a pole at \(\rho^{-1}\) of order \(1+\deg f_\rho\). This proves the upper bound for the counting period.
+
+\section{Characters that survive}\label{characters-that-survive}
+
+We distinguish the even and odd parts of the constant coefficient, considered as a periodic function of \(n\). Let \(Q_F=F\cap[0,1]^6\) and \(d=\dim F\). Translating every coordinate by one identifies \(N_F(n)\) with the closed Ehrhart count \(L_{Q_F}(n-1)\). The all-halves point lies in its relative interior. The open count at dilation \(n+1\) is also \(N_F(n)\), so Ehrhart reciprocity gives \(N_F(-n)=(-1)^dN_F(n)\). Consequently the constant coefficient on a wedge is even. Rank-one flats have a free label and a factor \(n^2\). The only contributions to the odd part of the constant coefficient come from codimension three.
+
+On each of those flats the primitive shape has longer and shorter spans \(D\) and \(c>0\). Summing over the two signs of its scale gives \[\alpha_{D,c}(n)=n^2+2\sum_{j=1}^{\lfloor n/D\rfloor}(n-Dj)(n-cj).\] Putting \(r=n\bmod D\) in the elementary power sums gives constant coefficient \(-2cD B_3(r/D)/3\), where \(B_3(x)=x^3-3x^2/2+x/2\). Fix a character \(e^{2\pi i n/d_0}\) with \(d_0\ge3\). A term with \(d_0\nmid D\) has zero amplitude. If \(d_0\mid D\), the absolutely convergent Fourier expansion of \(B_3(\{x\})\) gives its amplitude, before multiplication by the factor \(-2cD/3\), as \[
+ -\frac{6}{(2\pi i)^3}\left(\frac{d_0}{D}\right)^3
+   \sum_{j\in\mathbb Z}(1+jd_0)^{-3}.
+\] The last sum is positive by pairing \(j\ge0\) with \(-j-1\). All participating codimension-three weights are negative, so their contributions have one nonzero complex phase. In the odd part they cannot cancel against any even coefficient. Taking the coincident pair along \(C\) and the triangle in turn shows that \(h\) and \(2g/s\) divide the period of the constant coefficient.
+
+For \(k\equiv3\pmod4\), \(s=2\), so these two divisors suffice. For \(k\equiv1\pmod4\), \(s=4\) and we still need \(g\). At a primitive \(g\)-th root the only resonant rays are the equal-sign \(BC\) ray \(u=kv\) and its reverse. All other entries of the height table and the triangle span are smaller. Near the ray the height \(2u+hv\) is linear, and the smaller range has the same corner \(kv+\max(w,0)\) as before. Its two rays give the nonzero simple-pole amplitude \(-2J(\zeta)J(\zeta^2)/g\), which appears in the constant coefficient.
+
+Finally let \(k\) be even. Here \(s=1\) and the triangle gives \(2g\). At a primitive fourth root the two height-\(2k\) contributions have already cancelled. All other heights outside \(AB\) divide an odd number or twice an odd number. In the equal-sign \(AB\) region, \(T=2(u+v)\) and the smaller span is \(v+\max(u-v,0)\). The ray \(u=v\) and its reverse now give \(-2J(\zeta)J(\zeta^2)/4\ne0\). Thus four divides the period of the constant coefficient. These lower bounds match the upper bounds for \(P\), proving Theorem~\ref{theorem:main}.
+
+
+\section*{Data and code availability}
+The accompanying supplement contains the source code and exact outputs for both computational certificates in Section~\ref{sec:finite}. Neither the main theorem nor its proof requires the stored numerical output.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI's ChatGPT assisted with developing and checking parts of the mathematical arguments, drafting and editing the manuscript, and developing the verification code.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, ``A \(q\)-Queens Problem. I. General Theory,'' \emph{Electronic Journal of Combinatorics} \textbf{21} (2014), P3.33. \href{https://doi.org/10.37236/4093}{DOI}.
+\item
+  S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, ``A \(q\)-Queens Problem. II. The Square Board,'' \emph{Journal of Algebraic Combinatorics} \textbf{41} (2015), 619--642. \href{https://doi.org/10.1007/s10801-014-0547-0}{DOI}.
+\item
+  S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, ``A \(q\)-Queens Problem IV. Attacking Configurations and Their Denominators,'' \emph{Discrete Mathematics} \textbf{343} (2020), 111649. \href{https://doi.org/10.1016/j.disc.2019.111649}{DOI}.
+\item
+  T. B. McAllister and K. M. Woods, ``The Minimum Period of the Ehrhart Quasi-polynomial of a Rational Polytope,'' \emph{Journal of Combinatorial Theory, Series A} \textbf{109} (2005), 345--352. \href{https://doi.org/10.1016/j.jcta.2004.08.006}{DOI}.
+\item
+  C. R. H. Hanusa and A. V. Mahankali, ``A Billiards-like Dynamical System for Attacking Chess Pieces,'' \emph{European Journal of Combinatorics} \textbf{95} (2021), 103341, Conjecture 2.1. \href{https://doi.org/10.1016/j.ejc.2021.103341}{DOI}.
+\end{enumerate}
+
+\end{document}

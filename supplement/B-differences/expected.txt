@@ -1,0 +1,7 @@
+54264 systems; denominators: 1 2 4 5 6 10; lcm=60
+step=1, n=1, seventh forward difference=1138
+step=2, n=1, seventh forward difference=-1470
+step=4, n=1, seventh forward difference=332
+step=5, n=1, seventh forward difference=127100
+step=10, n=1, seventh forward difference=-34104
+420 vanishing seventh differences of step 20; exact counts for n=1,...,560.
